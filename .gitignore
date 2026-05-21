@@ -1,0 +1,27 @@
+# 编译产物
+md2html
+md2html.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 测试/临时文件
+*.test
+*.out
+*.html
+!templates/*.html   # 保留模板自身的 html 文件
+*.log
+
+# IDE 目录
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS 生成文件
+.DS_Store
+Thumbs.db
+EOF

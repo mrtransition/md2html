@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Title}}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 17px; line-height: 1.75; color: #3e3e3e; padding: 0 12px; }
+        .container { max-width: 677px; margin: 2rem auto; }
+        h1, h2, h3, h4, h5, h6 { font-weight: 600; margin: 1.2em 0 0.6em; color: #3e3e3e; }
+        h1 { font-size: 1.8em; text-align: center; margin-bottom: 0.8em; }
+        h2 { font-size: 1.5em; border-left: 4px solid #07c160; padding-left: 0.5em; }
+        p { margin: 0.8em 0; }
+        code { background: #f7f7f7; padding: 0.2em 0.4em; border-radius: 4px; font-family: "SF Mono", Monaco, monospace; font-size: 0.9em; }
+        pre { background: #f7f7f7; padding: 1rem; border-radius: 4px; overflow-x: auto; margin: 1em 0; }
+        pre code { background: none; padding: 0; }
+        blockquote { border-left: 4px solid #dbdbdb; padding-left: 1em; color: #6f6f6f; margin: 1em 0; }
+        table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.9em; }
+        th, td { border: 1px solid #e9e9e9; padding: 8px 10px; }
+        th { background: #f5f5f5; }
+        img { max-width: 100%; margin: 1em auto; display: block; }
+        hr { border: none; border-top: 1px solid #e9e9e9; margin: 2em 0; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        marked.setOptions({ gfm: true, breaks: true });
+        document.addEventListener('DOMContentLoaded', () => { document.getElementById('content').innerHTML = marked.parse({{.MarkdownJSON}}); });
+    </script>
+</head>
+<body>
+    <div class="container"><div id="content"></div></div>
+</body>
+</html>

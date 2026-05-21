@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #fef7ed;
+            font-family: "Georgia", "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+            font-size: 18px;
+            line-height: 1.75;
+            color: #5a5c5e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: rgba(255, 255, 245, 0.9);
+            border-radius: 32px;
+            padding: 2rem 2rem 3rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 500;
+            margin: 1.5em 0 0.5em;
+            color: #8b6b4d;
+            letter-spacing: 1px;
+        }
+        h1 { font-size: 2rem; text-align: center; margin-top: 0; border-bottom: 1px solid #f0e3d0; display: inline-block; padding-bottom: 0.2em; width: auto; }
+        h2 { font-size: 1.6rem; border-left: 3px solid #d9b89c; padding-left: 0.8em; }
+        p { margin: 1.2em 0; }
+        a { color: #b98c6b; text-decoration: none; border-bottom: 1px solid #ecdcc8; }
+        a:hover { color: #8b6b4d; border-bottom-color: #8b6b4d; }
+        code {
+            background: #f9f1e8;
+            padding: 0.2em 0.5em;
+            border-radius: 12px;
+            font-family: "SF Mono", "Fira Code", monospace;
+            font-size: 0.85em;
+            color: #c25b4a;
+        }
+        pre {
+            background: #fef6ef;
+            padding: 1rem;
+            border-radius: 20px;
+            overflow-x: auto;
+            margin: 1.5em 0;
+            border: 1px solid #f0e3d6;
+        }
+        pre code { background: none; padding: 0; color: #5a5c5e; }
+        blockquote {
+            border-left: 3px solid #e6d5c0;
+            padding-left: 1.2em;
+            color: #9b8a7a;
+            margin: 1.2em 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2em 0;
+            background: #fffcf8;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #f0e3d6;
+            padding: 10px 12px;
+        }
+        th { background: #fef5ea; font-weight: 500; color: #8b6b4d; }
+        img { max-width: 100%; border-radius: 24px; margin: 1.5em auto; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        hr { border: none; height: 1px; background: #f0e3d6; margin: 2em 0; width: 80px; margin-left: auto; margin-right: auto; }
+        @media (max-width: 640px) {
+            body { font-size: 16px; padding: 1rem; }
+            .container { padding: 1.5rem; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        marked.setOptions({ gfm: true, breaks: true });
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('content').innerHTML = marked.parse({{.MarkdownJSON}});
+        });
+    </script>
+</head>
+<body>
+    <div class="container"><div id="content"></div></div>
+</body>
+</html>

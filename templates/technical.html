@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f7fa; font-family: "Segoe UI", Roboto, "Helvetica Neue", sans-serif; line-height: 1.5; padding: 2rem; color: #1a2634; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); overflow-x: auto; }
+        .content { padding: 2rem; }
+        h1 { font-size: 2rem; margin-bottom: 1rem; color: #0b3b5f; }
+        h2 { font-size: 1.5rem; margin: 1.5rem 0 0.8rem; border-left: 5px solid #2c7da0; padding-left: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; display: block; overflow-x: auto; }
+        th { background: #2c3e50; color: white; padding: 10px 12px; }
+        td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+        tr:nth-child(even) { background: #f8fafc; }
+        pre { background: #1e2a3a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+        pre code { font-family: "Fira Code", "SF Mono", monospace; font-size: 0.85rem; }
+        blockquote { background: #eef2f5; padding: 1rem; border-left: 4px solid #2c7da0; margin: 1rem 0; }
+        hr { margin: 2rem 0; border: 0; height: 1px; background: #cbd5e1; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        marked.setOptions({ highlight: (code, lang) => { if (lang && hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang }).value; return hljs.highlightAuto(code).value; }, gfm: true });
+        document.addEventListener('DOMContentLoaded', () => { document.getElementById('content').innerHTML = marked.parse({{.MarkdownJSON}}); hljs.highlightAll(); });
+    </script>
+</head>
+<body>
+    <div class="container"><div id="content" class="content"></div></div>
+</body>
+</html>
