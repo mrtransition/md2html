@@ -13,6 +13,7 @@ md2html.exe
 *.html
 !templates/*.html   # 保留模板自身的 html 文件
 *.log
+*.7z
 
 # IDE 目录
 .vscode/
